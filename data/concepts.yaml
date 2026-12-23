@@ -73,9 +73,9 @@
   facet: concurrency
   summary: Resumable exceptions that generalize async, generators and exceptions.
   first_seen:
-    node: ocaml
-    year: 2022
-    note: As a mainstream feature; research languages Eff and Koka earlier.
+    node: koka
+    year: 2014
+    note: "Earliest node here credited with it: Koka (Leijen, 2014). The academic origin is Eff and the Plotkin-Pretnar handlers (2009); OCaml 5 (2022) made them a mainstream language feature."
 - id: event-loop
   name: Event loop
   facet: concurrency

@@ -47,6 +47,12 @@ def main():
     errors, warnings = [], []
     missing = collections.defaultdict(set)
 
+    def report_errors():
+        for e in errors[:200]:
+            print("ERROR", e)
+        print(f"\n{len(errors)} errors, {len(warnings)} warnings")
+        return 1
+
     def check(defname, items, where):
         v = validator(defname)
         for it in items:
@@ -78,6 +84,11 @@ def main():
         items = load_list(p)
         check("lineage", items, p.name)
         lineages += items
+
+    # A record that fails its schema can be missing fields the cross-reference checks below read
+    # directly; stop here with the schema errors rather than crashing on a KeyError further down.
+    if errors:
+        return report_errors()
 
     def index(items, kind):
         out = {}
@@ -168,7 +179,7 @@ def main():
             need("node", N, x, f"claim {cl['id']}")
 
     creator_names = {c["name"] for n in nodes for c in n.get("creators", [])}
-    MD = index(media, "media")
+    index(media, "media")  # for its duplicate-id check
     for m in media:
         for x in m.get("nodes", []):
             need("node", N, x, f"media {m['id']}")
@@ -235,10 +246,7 @@ def main():
     for w in warnings:
         print("WARN ", w)
     if errors:
-        for e in errors[:200]:
-            print("ERROR", e)
-        print(f"\n{len(errors)} errors, {len(warnings)} warnings")
-        return 1
+        return report_errors()
 
     # ---- derive and emit ----
     def era_of(year):

@@ -87,7 +87,7 @@ def commons_info(files):
 def main():
     dry = "--dry-run" in sys.argv
     refresh = "--refresh" in sys.argv
-    subjects = [s for s in yaml.safe_load(SUBJECTS.read_text(encoding="utf-8")) if not s.get("skip")]
+    subjects = [s for s in (yaml.safe_load(SUBJECTS.read_text(encoding="utf-8")) or []) if not s.get("skip")]
 
     need_lead = [s["wiki"] for s in subjects if not s.get("commons_file")]
     leads = lead_images(need_lead) if need_lead else {}
@@ -146,8 +146,10 @@ def main():
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(ii.get("thumburl") or ii["url"], headers={"User-Agent": UA})
+        tmp = target.with_name(target.name + ".part")
         with urllib.request.urlopen(req, timeout=60) as r:
-            target.write_bytes(r.read())
+            tmp.write_bytes(r.read())
+        tmp.replace(target)  # atomic rename: a killed download never leaves a half-written image that then looks done
         time.sleep(0.2)  # be polite to upload.wikimedia.org
 
     print(f"{len(media)} images with free licenses, {len(skipped)} skipped")
