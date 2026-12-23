@@ -65,6 +65,55 @@
       Console.WriteLine(string.Join(", ", big));
     sources: [syme-2020-early-history-fsharp]
 
+- id: code-contracts
+  name: Code Contracts
+  aliases: [C# Code Contracts, .NET Code Contracts, System.Diagnostics.Contracts]
+  kind: language
+  category: domain-specific
+  cluster: verification
+  origin:
+    began: { year: 2008, precision: circa, note: "Microsoft Research's RiSE team; an offshoot of the Spec# contract language, released on DevLabs as a library once it succeeded the Spec# DSL after .NET 3.5." }
+    first_appeared: { year: 2010, precision: year, note: "The contract types shipped in the .NET Framework 4.0 base class library (System.Diagnostics.Contracts); the binary rewriter and static checker stayed a separate DevLabs download. Described in MSDN Magazine in 2009." }
+    places: [{ institution: Microsoft Research, country: US }]
+  creators:
+    - { name: Microsoft Research, role: developer }
+  status: historical
+  tags:
+    typing: [static-typing]
+    features: [design-by-contract]
+  summary: >
+    A language-agnostic way to put Eiffel-style design by contract into any .NET language: preconditions,
+    postconditions and object invariants written as ordinary calls (Contract.Requires, Contract.Ensures) in
+    the System.Diagnostics.Contracts namespace. A binary rewriter inserts the checks at runtime, and a static
+    checker (abstract interpretation) can prove them without running the program. It was the library successor to
+    Spec#, Microsoft Research's C# contract-superset language, trading baked-in syntax for a library so that every
+    .NET language could use it.
+  notes: >
+    The contract types entered the .NET Framework 4.0 base class library in 2010; the tools remained a DevLabs
+    download. The project was archived in July 2023 and is unsupported on .NET 5 and later, where Microsoft points
+    users to nullable reference types instead. Individual Microsoft Research authors are not recorded here, and
+    Spec# is not yet a node, so the succession from it is described only in prose.
+  relations:
+    - { type: extension_of, to: csharp, weight: strong, confidence: high, sources: [ms-code-contracts-docs], note: "Contracts are library calls in System.Diagnostics.Contracts plus a binary rewriter and static checker, so the host code stays ordinary C#/.NET; also usable from other .NET languages." }
+    - { type: influenced_by, to: eiffel, aspects: [design-by-contract], weight: strong, confidence: high, sources: [ms-code-contracts-docs], note: "Brings Eiffel's design by contract (pre/postconditions and invariants) to .NET." }
+  research_status: draft
+  confidence: high
+  links: { homepage: "https://github.com/microsoft/CodeContracts" }
+  sources: [ms-code-contracts-docs, ms-code-contracts-repo]
+  example:
+    title: Precondition and postcondition on a method
+    language: C# (Code Contracts)
+    year: 2010
+    note: "Illustrative: standard Code Contracts syntax. Requires states what the caller must guarantee; Ensures states what the method guarantees about its result via Contract.Result<T>()."
+    code: |
+      int Decrement(int x)
+      {
+          Contract.Requires(x > 0);
+          Contract.Ensures(Contract.Result<int>() >= 0);
+          return x - 1;
+      }
+    sources: [ms-code-contracts-docs]
+
 - id: nsis
   name: NSIS script
   aliases: [NSIS, Nullsoft Scriptable Install System, Nullsoft SuperPiMP Installation System]
@@ -11571,6 +11620,8 @@
   relations:
     - { type: influenced_by, to: rust, aspects: [ownership-borrowing, traits, affine-types], weight: strong, confidence: high, note: "README calls it \"Rust-like\"; syntax, type system and standard library follow Rust's, and a Rust dialect is opt-in via #![dialect(Rust)]." }
     - { type: influenced_by, to: lean, aspects: [dependent-types], weight: moderate, confidence: low, note: "AnTT is a dependent type theory in the Lean/Coq tradition and the repo's x86 model is written in Lean as well as AnTT, but no influence is stated; a design note from Anthropic would confirm." }
+    - { type: influenced_by, to: eiffel, aspects: [design-by-contract], weight: weak, confidence: low, note: "requires/ensures is design by contract, which originates with Eiffel (1986); Anthropic states no influence, so this records the concept lineage, not a cited one." }
+    - { type: influenced_by, to: code-contracts, aspects: [design-by-contract], weight: weak, confidence: low, note: "The requires/ensures style reached .NET and C# through Code Contracts (2010); recorded as lineage, not an influence Anthropic stated. Rattle differs by proving the contracts at compile time rather than checking them at runtime." }
   research_status: draft
   confidence: medium
   links: { homepage: "https://github.com/anthropics/rattle" }

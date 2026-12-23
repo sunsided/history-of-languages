@@ -10866,3 +10866,19 @@
   url: https://github.com/anthropics/rattle
   year: 2026
   checked: '2026-12-23'
+- id: ms-code-contracts-docs
+  type: manual
+  primary: true
+  authors: [Microsoft]
+  title: "Code Contracts (.NET Framework documentation)"
+  url: https://learn.microsoft.com/en-us/dotnet/framework/debug-trace-profile/code-contracts
+  year: 2010
+  checked: '2026-12-23'
+- id: ms-code-contracts-repo
+  type: web
+  primary: true
+  authors: [Microsoft]
+  title: "microsoft/CodeContracts (source repository, archived July 2023)"
+  url: https://github.com/microsoft/CodeContracts
+  year: 2023
+  checked: '2026-12-23'
