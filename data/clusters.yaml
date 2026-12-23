@@ -207,6 +207,8 @@
   name: Safe systems languages
   parent: c-family
   research_status: draft
+  research_questions:
+    - "Blood (Anomaly, Kit Langton, 2026) and Rattle (Anthropic, 2026) are pre-alpha / research-preview nodes filled from announcements, project READMEs and early demos; re-check every claim against a stable reference before raising either past draft. Blood credits content-addressable code to Unison, which is not yet a node; adding Unison would let that influence be stored as an edge."
 - id: lisp
   name: Lisp family
   research_status: draft

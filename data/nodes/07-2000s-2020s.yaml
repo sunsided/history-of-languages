@@ -11473,3 +11473,119 @@
   confidence: low
   links: { wikipedia: "https://en.wikipedia.org/wiki/Lego_Mindstorms" }
   sources: [rit-2002-mindscript-history, wiki-lego-mindstorms]
+
+- id: blood
+  name: Blood
+  kind: language
+  category: systems
+  cluster: c-family/safe
+  origin:
+    first_appeared: { year: 2026, date: "2026-11-07", precision: exact, note: "Kit Langton's announcement on X; early pre-alpha, no 1.0 and no backward-compatibility promise before it." }
+    places: [{ institution: Anomaly }]
+  creators:
+    - { name: Kit Langton, role: designer, affiliation: Anomaly }
+  status: active
+  tags:
+    paradigm: [multi-paradigm, functional, imperative, generic-programming]
+    typing: [static-typing, strong-typing, type-inference, refinement-types]
+    memory: [ownership-borrowing, move-semantics]
+    concurrency: [effect-handlers, structured-concurrency]
+    features: [multiple-dispatch, compile-time-evaluation, metaprogramming, pattern-matching, self-hosting, zero-cost-abstractions]
+  summary: >
+    A safe systems language from Anomaly, the company behind the OpenCode coding agent, that compiles to native
+    code through LLVM and to WebAssembly with no garbage collector and no unsafe code in user programs. Kit Langton
+    described it as his favourite parts of Unison, Haskell, Scala, Rust, Zig, TypeScript, Koka, Elm, Swift and Lean
+    "stirred gently together": typed algebraic effects from Koka, content-addressable code stored in SQLite from
+    Unison, multiple dispatch from Julia, refinement types, and a self-hosting compiler. Its headline feature is
+    incremental checking, which caches prior results so a one-file edit re-checks in tens of milliseconds.
+  notes: >
+    Early pre-alpha as of its November 2026 announcement, changing fast with no backward compatibility before 1.0, so
+    most claims here come from the announcement, the site and early demos rather than a stable reference; its
+    cryptography and TLS are explicitly unaudited. Content-addressable code is credited to Unison, which is not yet a
+    node in this dataset. Not to be confused with jkindrix/blood, an unrelated Rust-written language of the same name.
+  relations:
+    - { type: influenced_by, to: koka, aspects: [effect-handlers], weight: strong, confidence: high, note: "Blood's spec names Koka as the source of its effect system." }
+    - { type: influenced_by, to: rust, weight: strong, confidence: high, note: "Pitched as \"faster than rust\"; the same safe-systems niche, with ownership and no GC." }
+    - { type: influenced_by, to: haskell, weight: moderate, confidence: high }
+    - { type: influenced_by, to: scala, weight: moderate, confidence: high }
+    - { type: influenced_by, to: zig, aspects: [compile-time-evaluation], weight: moderate, confidence: high }
+    - { type: influenced_by, to: lean, weight: moderate, confidence: medium }
+    - { type: influenced_by, to: julia, aspects: [multiple-dispatch], weight: moderate, confidence: medium, note: "Blood's spec maps multiple dispatch to Julia; Julia was not in Langton's own list of favourites." }
+    - { type: influenced_by, to: typescript, weight: weak, confidence: high }
+    - { type: influenced_by, to: elm, weight: weak, confidence: high }
+    - { type: influenced_by, to: swift, weight: weak, confidence: high }
+    - { type: targets, to: webassembly, weight: moderate, confidence: high, note: "Compiles to native code and WebAssembly; the WASM output is reported 25-27% smaller than the Rust equivalent." }
+  research_status: draft
+  confidence: medium
+  links: { homepage: "https://blood-lang.org" }
+  sources: [langton-2026-blood, anomalyco-2026-blood-readme, blood-lang-home]
+  example:
+    title: Typed services as effects, swapped in a test
+    language: Blood (pre-alpha, 2026)
+    year: 2026
+    note: "From the project README. needs { ... } declares the services a function uses; provide { ... } supplies a different implementation (here an in-memory filesystem) in a test. ?? is a fallback and ? propagates errors."
+    code: |
+      fn page_size() -> u64 needs { std.sys.Fs } {
+          let text = std.sys.Fs.read_text("page_size.txt") ?? ""
+          std.num.parse_u64(text.trim()) ?? 25
+      }
+      test "read the page size from a file" {
+          provide { std.sys.MemFs } {
+              std.sys.write_text("page_size.txt", "50\n")?
+              assert page_size() == 50
+          }
+      }
+    sources: [anomalyco-2026-blood-readme]
+
+- id: rattle
+  name: Rattle
+  kind: language
+  category: systems
+  cluster: c-family/safe
+  origin:
+    first_appeared: { year: 2026, date: "2026-12-17", precision: exact, note: "Published by Anthropic on GitHub (anthropics/rattle) as an unmaintained research preview; a single \"Initial release\" commit." }
+    places: [{ institution: Anthropic, country: US }]
+  creators:
+    - { name: Anthropic, role: developer }
+  status: active
+  tags:
+    paradigm: [imperative, generic-programming]
+    typing: [static-typing, strong-typing, dependent-types, linear-types, affine-types]
+    memory: [ownership-borrowing, move-semantics]
+    features: [design-by-contract, traits, pattern-matching, self-hosting, zero-cost-abstractions]
+  milestones:
+    - { version: "research preview", year: 2026, summary: "Initial public release: compiler bootstrapped from AnTT, a verified self-hosted O3 x86-64 backend, and demos including a verified zlib, a ray tracer and a model that boots Linux." }
+  summary: >
+    Anthropic's Rust-like, dependently typed systems language for the era of AI-written code. Functions carry
+    requires/ensures contracts that become proof obligations over the compiler's MIR, and a verified backend proves
+    the lowering from MIR to x86-64 machine code preserves the program's semantics, so correctness is checked down to
+    the executable's bytes. Contracts and proofs are written in AnTT, a dependent type theory and proof assistant
+    shipped with the language, and the compiler is self-hosted and bootstrapped from AnTT. It is aimed at agents,
+    which are expected to mechanise the proofs, and ships AGENTS.md, CLAUDE.md and Agent Skills for that purpose.
+  notes: >
+    Research preview released 17 December 2026, not maintained, not security audited and with known holes: AnTT
+    itself is unverified, the Rattle-to-MIR frontend is trusted, and proofs end at a formal model of x86-64 Linux
+    rather than real hardware. Only x86-64 Linux is supported. A Rust dialect can be opted into with
+    #![dialect(Rust)]. Any influence on AnTT from the Lean/Coq dependent-type-theory tradition is unstated by
+    Anthropic, though the repository's x86 model is written in both Lean and AnTT.
+  relations:
+    - { type: influenced_by, to: rust, aspects: [ownership-borrowing, traits, affine-types], weight: strong, confidence: high, note: "README calls it \"Rust-like\"; syntax, type system and standard library follow Rust's, and a Rust dialect is opt-in via #![dialect(Rust)]." }
+    - { type: influenced_by, to: lean, aspects: [dependent-types], weight: moderate, confidence: low, note: "AnTT is a dependent type theory in the Lean/Coq tradition and the repo's x86 model is written in Lean as well as AnTT, but no influence is stated; a design note from Anthropic would confirm." }
+  research_status: draft
+  confidence: medium
+  links: { homepage: "https://github.com/anthropics/rattle" }
+  sources: [anthropic-2026-rattle-readme]
+  example:
+    title: A bounds check elided by a proof obligation
+    language: Rattle (research preview, 2026)
+    year: 2026
+    note: "From the project README. The requires clause makes each caller prove the index is in bounds, so the accessor needs no runtime bounds check; ensures states the result. Both clauses are AnTT propositions."
+    code: |
+      #[total]
+      pub fn at(&self, index: usize) -> &T
+          requires { index < length self.now }
+          ensures { specs.IsAt self.now index result.now }
+      {
+          unsafe { &*self.buffer.as_ptr().add(index) }
+      }
+    sources: [anthropic-2026-rattle-readme]

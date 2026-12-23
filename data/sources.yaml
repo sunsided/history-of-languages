@@ -10835,3 +10835,34 @@
   title: "NDWiki: PLANC (article wikitext, read by a person in a browser and pasted, 2026-11-20)"
   url: https://ndwiki.org/wiki/PLANC
   checked: '2026-11-20'
+- id: langton-2026-blood
+  type: web
+  primary: true
+  authors: [Kit Langton]
+  title: "Announcement of the Blood programming language (post on X)"
+  url: https://x.com/kitlangton/status/2119140466725880248
+  year: 2026
+  checked: '2026-12-23'
+- id: anomalyco-2026-blood-readme
+  type: web
+  primary: true
+  authors: [Kit Langton]
+  title: "blood: a safe systems programming language (anomalyco/blood README)"
+  url: https://github.com/anomalyco/blood
+  year: 2026
+  checked: '2026-12-23'
+- id: blood-lang-home
+  type: web
+  primary: true
+  title: "The Blood Programming Language (official site)"
+  url: https://blood-lang.org
+  year: 2026
+  checked: '2026-12-23'
+- id: anthropic-2026-rattle-readme
+  type: web
+  primary: true
+  authors: [Anthropic]
+  title: "Rattle: a Rust-like, dependently-typed language (anthropics/rattle README)"
+  url: https://github.com/anthropics/rattle
+  year: 2026
+  checked: '2026-12-23'
